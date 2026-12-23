@@ -1,6 +1,6 @@
 services:
   db-backup:
-    image: ghcr.io/lehigh-university-libraries/mysql-backup:main@sha256:287192eb0146b3e2d933ab81ce954da7f850e66936b2a7ac8f566c257b0f57b9
+    image: ghcr.io/lehigh-university-libraries/mysql-backup:main@sha256:d7c8abf10baf345885af4f86c7cdeeff91f0dd35e11e373dee645912f37de93b
     restart: unless-stopped
     extra_hosts:
       - "host.docker.internal:host-gateway"
@@ -17,7 +17,7 @@ services:
       - ./backups:/db
 
   scalar:
-    image: ghcr.io/lehigh-university-libraries/scalar:2.6.12-php84@sha256:abc4b052ce249a63bd8537167748a3c4a85a77a5dca2ff29c185a43f238a55fd
+    image: ghcr.io/lehigh-university-libraries/scalar:2.6.12-php84@sha256:15c6b773dded978d727e748047aedaea17f3268db37b8e0c6b54a8ddf94bcfff
     restart: unless-stopped
     extra_hosts:
       - "host.docker.internal:host-gateway"
@@ -58,7 +58,7 @@ services:
       retries: 3
 
   traefik:
-    image: traefik:v3.8.2@sha256:941d9c397e4e3a22376d0c7d188c441375f42ff6314330a67ab9ea5a21c32968
+    image: traefik:v3.8.3@sha256:1b619d8d1a5b81c0669c88bb131d09e8fbf578f5105e6d4bc516121ef7db0a09
     restart: unless-stopped
     command:
       - --ping=true
